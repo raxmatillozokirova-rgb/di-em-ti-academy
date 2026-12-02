@@ -42,6 +42,7 @@ jobs:
       - name: Build APK
         run: |
           cd project
+              
           buildozer android debug
 
       - name: Upload APK
