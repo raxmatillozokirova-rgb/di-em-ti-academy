@@ -42,7 +42,9 @@ jobs:
       - name: Build APK
         run: |
           cd project
-           sed -i 's/^android.minapi *= *.*/android.minapi = 24/' buildozer.spec   
+          sed -i 's/^android.minapi *= *.*/android.minapi = 24/' buildozer.spec 
+          sed -i '/^p4a.branch[[:space:]]*=/d; /^\[app\]/a p4a.branch = master' buildozer.spec
+          rm -rf .buildozer
           buildozer android debug
 
       - name: Upload APK
