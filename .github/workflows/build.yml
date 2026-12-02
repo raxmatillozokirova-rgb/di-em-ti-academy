@@ -1,4 +1,5 @@
-name: Build DIEMTI APK
+
+name: DIEMTI APK Build
 
 on:
   workflow_dispatch:
@@ -9,17 +10,26 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+
+      - name: Extract project ZIP
+        run: |
+          mkdir -p project
+          unzip -q di_em_ti_academy_apk.zip -d project
 
       - name: Install dependencies
         run: |
@@ -30,11 +40,12 @@ jobs:
 
       - name: Build APK
         run: |
+          cd project
           buildozer android debug
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: DIEMTI-ACADEMY-APK
-          path: bin/*.apk
-          
+          path: project/bin/*.apk
+          if-no-files-found: error
