@@ -42,7 +42,7 @@ jobs:
       - name: Build APK
         run: |
           cd project
-              
+           sed -i 's/^android.minapi *= *.*/android.minapi = 24/' buildozer.spec   
           buildozer android debug
 
       - name: Upload APK
